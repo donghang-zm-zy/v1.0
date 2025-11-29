@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>东航自动化系统</title>
+    <!-- 引入Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .nav-tabs .nav-link {
+            color: #667eea;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .nav-tabs .nav-link:hover {
+            color: #764ba2;
+            transform: translateY(-2px);
+        }
+        .nav-tabs .nav-link.active {
+            color: #764ba2;
+            font-weight: 600;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px 8px 0 0;
+            transform: translateY(-2px);
+        }
+        .tab-content {
+            border: 1px solid #dee2e6;
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            padding: 20px;
+            background: #f8f9fa;
+            animation: slideIn 0.3s ease-in-out;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            transition: all 0.3s ease;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            transform: translateY(-1px);
+        }
+        .btn {
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn-danger {
+            border-radius: 8px;
+            padding: 10px 20px;
+        }
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+        }
+        .btn-success {
+            border-radius: 8px;
+            padding: 10px 20px;
+        }
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(25, 135, 84, 0.4);
+        }
+        .btn-secondary {
+            border-radius: 8px;
+            padding: 10px 20px;
+        }
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 117, 125, 0.4);
+        }
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px 10px 0 0 !important;
+        }
+        .table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .table th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+        .table-hover tbody tr {
+            transition: all 0.2s ease;
+        }
+        .table-hover tbody tr:hover {
+            background-color: #f0f4ff;
+            transform: translateX(5px);
+        }
+        .log-container {
+            background: #2d3748;
+            color: #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .log-entry {
+            margin-bottom: 5px;
+            padding: 5px 10px;
+            border-radius: 4px;
+            animation: logSlideIn 0.3s ease-in-out;
+        }
+        @keyframes logSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .log-entry:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .log-info {
+            color: #4299e1;
+        }
+        .log-success {
+            color: #48bb78;
+        }
+        .log-error {
+            color: #f56565;
+        }
+        .log-warning {
+            color: #ed8936;
+        }
+        .result-item {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .result-item:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+        .time-display {
+            font-size: 18px;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+        .form-label {
+            font-weight: 500;
+            color: #4a5568;
+        }
+        .modal-content {
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            animation: modalSlideIn 0.3s ease-in-out;
+        }
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px 12px 0 0;
+        }
+        .modal-title {
+            font-weight: 600;
+        }
+        .modal-body {
+            padding: 25px;
+        }
+        .detail-item {
+            margin-bottom: 15px;
+        }
+        .detail-label {
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 5px;
+        }
+        .detail-value {
+            color: #2d3748;
+            word-break: break-word;
+        }
+        /* 滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <h1 class="text-center mb-4" style="color: #667eea;">东航自动化系统</h1>
+        
+        <!-- 北京时间显示 -->
+        <div class="time-display text-center">
+            <span id="beijing-time"></span>
+        </div>
+        
+
+        
+        <!-- 运行控制 -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="target-time1" class="form-label">账号开始登录时间</label>
+                        <input type="time" id="target-time1" class="form-control" step="1">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="target-time2" class="form-label">表单开始填写时间</label>
+                        <input type="time" id="target-time2" class="form-control" step="1">
+                    </div>
+                    <div class="col-md-4 d-flex align-items-end">
+                        <button id="run-btn" class="btn btn-success me-2">运行</button>
+                        <button id="stop-btn" class="btn btn-danger">停止</button>
+                        <button id="test-connection-btn" class="btn btn-info ms-2">测试连接</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 标签页 -->
+        <ul class="nav nav-tabs" id="main-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="accounts-tab" data-bs-toggle="tab" data-bs-target="#accounts" type="button" role="tab" aria-controls="accounts" aria-selected="true">账号管理</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="itineraries-tab" data-bs-toggle="tab" data-bs-target="#itineraries" type="button" role="tab" aria-controls="itineraries" aria-selected="false">行程管理</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="logs-tab" data-bs-toggle="tab" data-bs-target="#logs" type="button" role="tab" aria-controls="logs" aria-selected="false">日志</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="results-tab" data-bs-toggle="tab" data-bs-target="#results" type="button" role="tab" aria-controls="results" aria-selected="false">结果</button>
+            </li>
+        </ul>
+        
+        <div class="tab-content" id="main-tabs-content">
+            <!-- 账号管理 -->
+            <div class="tab-pane fade show active" id="accounts" role="tabpanel" aria-labelledby="accounts-tab">
+                <div class="card mt-3">
+                    <div class="card-header">
+                        账号管理
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-3">
+                                <input type="file" id="accounts-file" class="form-control">
+                            </div>
+                            <div class="col-md-3">
+                                <button id="upload-accounts-btn" class="btn btn-primary">上传账号</button>
+                            </div>
+                            <div class="col-md-3">
+                                <button id="add-account-btn" class="btn btn-primary">手动添加</button>
+                            </div>
+                            <div class="col-md-3">
+                                <button id="delete-selected-accounts-btn" class="btn btn-danger me-2">删除选中</button>
+                                <button id="clear-accounts-btn" class="btn btn-danger">清空账号</button>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th><input type="checkbox" id="select-all-accounts" class="form-check-input"></th>
+                                        <th>配置ID</th>
+                                        <th>账号</th>
+                                        <th>密码</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="accounts-table-body">
+                                    <!-- 账号列表将通过JavaScript动态生成 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 行程管理 -->
+            <div class="tab-pane fade" id="itineraries" role="tabpanel" aria-labelledby="itineraries-tab">
+                <div class="card mt-3">
+                    <div class="card-header">
+                        行程管理
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-3">
+                                <input type="file" id="itineraries-file" class="form-control">
+                            </div>
+                            <div class="col-md-3">
+                                <button id="upload-itineraries-btn" class="btn btn-primary">上传行程</button>
+                            </div>
+                            <div class="col-md-3">
+                                <button id="add-itinerary-btn" class="btn btn-primary">手动添加</button>
+                            </div>
+                            <div class="col-md-3">
+                                <button id="delete-selected-itineraries-btn" class="btn btn-danger me-2">删除选中</button>
+                                <button id="clear-itineraries-btn" class="btn btn-danger">清空行程</button>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th><input type="checkbox" id="select-all-itineraries" class="form-check-input"></th>
+                                        <th>配置ID</th>
+                                        <th>团队名称</th>
+                                        <th>出发地</th>
+                                        <th>目的地</th>
+                                        <th>出发日期</th>
+                                        <th>航班号</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="itineraries-table-body">
+                                    <!-- 行程列表将通过JavaScript动态生成 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 日志 -->
+            <div class="tab-pane fade" id="logs" role="tabpanel" aria-labelledby="logs-tab">
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                日志
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <button id="export-logs-btn" class="btn btn-secondary me-2">导出日志</button>
+                                <button id="clear-logs-btn" class="btn btn-danger">清空日志</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="log-container" id="log-container">
+                            <!-- 日志将通过WebSocket动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 结果 -->
+            <div class="tab-pane fade" id="results" role="tabpanel" aria-labelledby="results-tab">
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                结果
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <button id="export-results-btn" class="btn btn-secondary">导出结果</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="results-container">
+                            <!-- 结果将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 账号详情模态框 -->
+    <div class="modal fade" id="account-detail-modal" tabindex="-1" aria-labelledby="account-detail-modal-label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="account-detail-modal-label">账号详情</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="account-detail-content">
+                        <!-- 账号详情将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 行程详情模态框 -->
+    <div class="modal fade" id="itinerary-detail-modal" tabindex="-1" aria-labelledby="itinerary-detail-modal-label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="itinerary-detail-modal-label">行程详情</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="itinerary-detail-content">
+                        <!-- 行程详情将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 引入Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 引入Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // 全局变量
+        let websocket = null;
+        let accounts = [];
+        let itineraries = [];
+        
+        // 初始化函数
+        function init() {
+            // 初始化北京时间显示
+            updateBeijingTime();
+            setInterval(updateBeijingTime, 1000);
+            
+            // 绑定事件监听器
+            bindEventListeners();
+            
+            // 每次打开页面时清空账号、信息、日志、结果
+            clearAllData();
+            
+            // 加载账号和行程列表
+            loadAccounts();
+            loadItineraries();
+            
+            // 延迟初始化WebSocket连接，避免页面加载时的连接错误
+            setTimeout(initWebSocket, 1000);
+        }
+        
+        // 页面加载完成后初始化
+        window.addEventListener('DOMContentLoaded', init);
+        
+        // 清空所有数据
+        function clearAllData() {
+            // 只清空前端显示，不调用后端API
+            document.getElementById('log-container').innerHTML = '';
+            document.getElementById('results-container').innerHTML = '<div class="text-center py-5 text-muted">暂无结果</div>';
+            document.getElementById('accounts-table-body').innerHTML = '';
+            document.getElementById('itineraries-table-body').innerHTML = '';
+            console.log('前端数据已清空');
+        }
+        
+        // 更新北京时间
+        function updateBeijingTime() {
+            const now = new Date();
+            const timeString = now.toLocaleString('zh-CN', {
+                timeZone: 'Asia/Shanghai',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            });
+            document.getElementById('beijing-time').textContent = `北京时间：${timeString}`;
+        }
+        
+        // 初始化WebSocket连接
+        function initWebSocket() {
+            try {
+                // 直接使用8080端口
+                const wsUrl = `ws://localhost:8080/ws/logs`;
+                
+                console.log('尝试连接WebSocket:', wsUrl);
+                websocket = new WebSocket(wsUrl);
+                
+                websocket.onopen = function() {
+                    console.log('WebSocket连接已建立');
+                    // 添加连接成功日志
+                    addLogEntry('WebSocket连接已建立，开始接收日志...');
+                };
+                
+                websocket.onmessage = function(event) {
+                    try {
+                        const data = JSON.parse(event.data);
+                        const logEntry = data.log;
+                        addLogEntry(logEntry);
+                    } catch (error) {
+                        console.error('WebSocket消息解析错误:', error);
+                        addLogEntry('WebSocket消息解析错误: ' + error.message);
+                    }
+                };
+                
+                websocket.onclose = function() {
+                    console.log('WebSocket连接已关闭');
+                    addLogEntry('WebSocket连接已关闭，5秒后尝试重新连接...');
+                    // 尝试重新连接
+                    setTimeout(initWebSocket, 5000);
+                };
+                
+                websocket.onerror = function(error) {
+                    console.error('WebSocket连接错误:', error);
+                    // 只记录实际的错误信息，避免undefined错误
+                    const errorMsg = error && error.message ? error.message : '连接失败';
+                    addLogEntry('WebSocket连接错误: ' + errorMsg);
+                };
+            } catch (error) {
+                console.error('WebSocket初始化错误:', error);
+                addLogEntry('WebSocket初始化错误: ' + error.message);
+                // 尝试重新连接
+                setTimeout(initWebSocket, 5000);
+            }
+        }
+        
+        // 添加日志条目
+        function addLogEntry(log) {
+            const logContainer = document.getElementById('log-container');
+            const logDiv = document.createElement('div');
+            logDiv.className = 'log-entry';
+            
+            // 根据日志内容添加不同的样式
+            if (log.includes('ERROR') || log.includes('错误')) {
+                logDiv.className += ' log-error';
+            } else if (log.includes('WARNING') || log.includes('警告')) {
+                logDiv.className += ' log-warning';
+            } else if (log.includes('SUCCESS') || log.includes('成功')) {
+                logDiv.className += ' log-success';
+            } else if (log.includes('INFO') || log.includes('信息')) {
+                logDiv.className += ' log-info';
+            }
+            
+            logDiv.textContent = log;
+            logContainer.appendChild(logDiv);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+        
+
+        
+        // 上传文件函数
+        function uploadFile(fileInputId, apiEndpoint, successMessage) {
+            console.log('开始上传文件，fileInputId:', fileInputId, 'apiEndpoint:', apiEndpoint);
+            
+            // 直接获取文件输入元素
+            const fileInput = document.getElementById(fileInputId);
+            
+            if (!fileInput) {
+                console.error('找不到文件输入元素:', fileInputId);
+                alert('找不到文件输入元素');
+                return;
+            }
+            
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                console.error('请选择文件');
+                alert('请选择文件');
+                return;
+            }
+            
+            console.log('文件信息:', file.name, file.size, file.type);
+            
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            // 直接使用8080端口，确保URL正确
+            const url = `http://localhost:8080${apiEndpoint}`;
+            console.log('上传URL:', url);
+            
+            // 使用XMLHttpRequest代替fetch，确保更好的兼容性
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', url, true);
+            
+            // 添加请求完成事件监听器
+            xhr.onload = function() {
+                console.log('上传响应状态:', xhr.status, xhr.statusText);
+                console.log('上传响应文本:', xhr.responseText);
+                
+                if (xhr.status >= 200 && xhr.status < 300) {
+                    try {
+                        const data = JSON.parse(xhr.responseText);
+                        console.log('上传响应数据:', data);
+                        alert(data.message || successMessage);
+                        // 清空文件输入
+                        fileInput.value = '';
+                        // 重新加载数据
+                        if (apiEndpoint.includes('accounts')) {
+                            loadAccounts();
+                        } else if (apiEndpoint.includes('configs')) {
+                            loadItineraries();
+                        }
+                    } catch (error) {
+                        console.error('解析响应失败:', error);
+                        alert('上传成功，但解析响应失败: ' + error.message);
+                    }
+                } else {
+                    console.error('上传失败，状态码:', xhr.status);
+                    alert('上传失败，状态码: ' + xhr.status + '，响应: ' + xhr.responseText);
+                }
+            };
+            
+            // 添加网络错误事件监听器
+            xhr.onerror = function() {
+                console.error('上传网络错误');
+                alert('上传失败: 网络错误，请检查后端服务是否正在运行');
+            };
+            
+            // 添加超时事件监听器
+            xhr.timeout = 30000; // 30秒超时
+            xhr.ontimeout = function() {
+                console.error('上传超时');
+                alert('上传失败: 请求超时，请检查网络连接');
+            };
+            
+            // 发送请求
+            xhr.send(formData);
+        }
+        
+        // 绑定事件监听器
+        function bindEventListeners() {
+            console.log('开始绑定事件监听器...');
+            
+            // 运行按钮
+            const runBtn = document.getElementById('run-btn');
+            if (runBtn) {
+                runBtn.addEventListener('click', function() {
+                    console.log('点击运行按钮');
+                    const loginTime = document.getElementById('target-time1').value;
+                    const fillFormTime = document.getElementById('target-time2').value;
+                    
+                    if (!loginTime || !fillFormTime) {
+                        alert('请设置完整的时间参数');
+                        return;
+                    }
+                    
+                    // 先设置时间参数，使用正确的URL格式
+                    fetch(`http://localhost:8080/api/time-settings`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            target_time: loginTime,
+                            fill_form_time: fillFormTime
+                        })
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            return response.json().then(errorData => {
+                                throw new Error(errorData.detail || '时间设置失败');
+                            });
+                        }
+                        return response.json();
+                    })
+                    .then(() => {
+                        // 再启动任务，使用正确的URL格式
+                        return fetch(`http://localhost:8080/api/run`, {
+                            method: 'POST'
+                        });
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            return response.json().then(errorData => {
+                                throw new Error(errorData.detail || '运行失败');
+                            });
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        alert(data.message || '运行成功');
+                    })
+                    .catch(error => {
+                        alert('操作失败: ' + error.message);
+                    });
+                });
+            } else {
+                console.error('找不到运行按钮');
+            }
+            
+            // 停止按钮
+            const stopBtn = document.getElementById('stop-btn');
+            if (stopBtn) {
+                stopBtn.addEventListener('click', function() {
+                    console.log('点击停止按钮');
+                    // 使用正确的URL格式
+                    fetch(`http://localhost:8080/api/stop`, {
+                        method: 'POST'
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            return response.json().then(errorData => {
+                                throw new Error(errorData.detail || '停止失败');
+                            });
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        alert(data.message || '停止成功');
+                        console.log('任务已停止，不再接收新日志');
+                    })
+                    .catch(error => {
+                        alert('停止失败: ' + error.message);
+                    });
+                });
+            } else {
+                console.error('找不到停止按钮');
+            }
+            
+            // 测试连接按钮
+            const testConnectionBtn = document.getElementById('test-connection-btn');
+            if (testConnectionBtn) {
+                testConnectionBtn.addEventListener('click', function() {
+                    console.log('点击测试连接按钮');
+                    // 测试与后端服务的连接
+                    fetch('http://localhost:8080/api/status')
+                    .then(response => {
+                        console.log('测试连接响应状态:', response.status, response.statusText);
+                        if (!response.ok) {
+                            throw new Error(`连接失败，状态码: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log('测试连接响应数据:', data);
+                        alert('连接成功！后端服务正在运行');
+                    })
+                    .catch(error => {
+                        console.error('测试连接失败:', error);
+                        alert('连接失败: ' + error.message);
+                    });
+                });
+            } else {
+                console.error('找不到测试连接按钮');
+            }
+            
+            // 上传账号
+            const uploadAccountsBtn = document.getElementById('upload-accounts-btn');
+            if (uploadAccountsBtn) {
+                uploadAccountsBtn.addEventListener('click', function() {
+                    console.log('点击上传账号按钮');
+                    uploadFile('accounts-file', '/api/accounts/upload', '账号上传成功');
+                });
+            } else {
+                console.error('找不到上传账号按钮');
+            }
+            
+            // 上传行程
+            const uploadItinerariesBtn = document.getElementById('upload-itineraries-btn');
+            if (uploadItinerariesBtn) {
+                uploadItinerariesBtn.addEventListener('click', function() {
+                    console.log('点击上传行程按钮');
+                    uploadFile('itineraries-file', '/api/configs/upload', '行程上传成功');
+                });
+            } else {
+                console.error('找不到上传行程按钮');
+            }
+            
+            // 删除选中账号
+            const deleteSelectedAccountsBtn = document.getElementById('delete-selected-accounts-btn');
+            if (deleteSelectedAccountsBtn) {
+                deleteSelectedAccountsBtn.addEventListener('click', function() {
+                    console.log('点击删除选中账号按钮');
+                    const selectedCheckboxes = document.querySelectorAll('.account-checkbox:checked');
+                    if (selectedCheckboxes.length === 0) {
+                        alert('请选择要删除的账号');
+                        return;
+                    }
+                    
+                    if (confirm(`确定要删除选中的${selectedCheckboxes.length}个账号吗？`)) {
+                        // 直接使用8080端口
+                        const xhr = new XMLHttpRequest();
+                        xhr.open('POST', 'http://localhost:8080/api/accounts/clear', true);
+                        
+                        xhr.onload = function() {
+                            console.log('删除选中账号响应状态:', xhr.status, xhr.statusText);
+                            if (xhr.status >= 200 && xhr.status < 300) {
+                                try {
+                                    const data = JSON.parse(xhr.responseText);
+                                    console.log('删除选中账号响应数据:', data);
+                                    alert(data.message || '删除成功');
+                                    loadAccounts();
+                                } catch (error) {
+                                    console.error('解析删除选中账号响应数据失败:', error);
+                                    alert('删除成功，但解析响应失败');
+                                }
+                            } else {
+                                console.error('删除选中账号失败，状态码:', xhr.status);
+                                alert('删除失败: ' + xhr.statusText);
+                            }
+                        };
+                        
+                        xhr.onerror = function() {
+                            console.error('删除选中账号网络错误');
+                            alert('删除失败: 网络错误');
+                        };
+                        
+                        xhr.send();
+                    }
+                });
+            } else {
+                console.error('找不到删除选中账号按钮');
+            }
+            
+            // 清空账号
+            const clearAccountsBtn = document.getElementById('clear-accounts-btn');
+            if (clearAccountsBtn) {
+                clearAccountsBtn.addEventListener('click', function() {
+                    console.log('点击清空账号按钮');
+                    if (confirm('确定要清空所有账号吗？')) {
+                        // 直接使用8080端口
+                        const xhr = new XMLHttpRequest();
+                        xhr.open('POST', 'http://localhost:8080/api/accounts/clear', true);
+                        
+                        xhr.onload = function() {
+                            console.log('清空账号响应状态:', xhr.status, xhr.statusText);
+                            if (xhr.status >= 200 && xhr.status < 300) {
+                                try {
+                                    const data = JSON.parse(xhr.responseText);
+                                    console.log('清空账号响应数据:', data);
+                                    alert(data.message || '清空成功');
+                                    loadAccounts();
+                                } catch (error) {
+                                    console.error('解析清空账号响应数据失败:', error);
+                                    alert('清空成功，但解析响应失败');
+                                }
+                            } else {
+                                console.error('清空账号失败，状态码:', xhr.status);
+                                alert('清空失败: ' + xhr.statusText);
+                            }
+                        };
+                        
+                        xhr.onerror = function() {
+                            console.error('清空账号网络错误');
+                            alert('清空失败: 网络错误');
+                        };
+                        
+                        xhr.send();
+                    }
+                });
+            } else {
+                console.error('找不到清空账号按钮');
+            }
+            
+            // 删除选中行程
+            const deleteSelectedItinerariesBtn = document.getElementById('delete-selected-itineraries-btn');
+            if (deleteSelectedItinerariesBtn) {
+                deleteSelectedItinerariesBtn.addEventListener('click', function() {
+                    console.log('点击删除选中行程按钮');
+                    const selectedCheckboxes = document.querySelectorAll('.itinerary-checkbox:checked');
+                    if (selectedCheckboxes.length === 0) {
+                        alert('请选择要删除的行程');
+                        return;
+                    }
+                    
+                    if (confirm(`确定要删除选中的${selectedCheckboxes.length}个行程吗？`)) {
+                        // 直接使用8080端口
+                        const xhr = new XMLHttpRequest();
+                        xhr.open('POST', 'http://localhost:8080/api/configs/clear', true);
+                        
+                        xhr.onload = function() {
+                            console.log('删除选中行程响应状态:', xhr.status, xhr.statusText);
+                            if (xhr.status >= 200 && xhr.status < 300) {
+                                try {
+                                    const data = JSON.parse(xhr.responseText);
+                                    console.log('删除选中行程响应数据:', data);
+                                    alert(data.message || '删除成功');
+                                    loadItineraries();
+                                } catch (error) {
+                                    console.error('解析删除选中行程响应数据失败:', error);
+                                    alert('删除成功，但解析响应失败');
+                                }
+                            } else {
+                                console.error('删除选中行程失败，状态码:', xhr.status);
+                                alert('删除失败: ' + xhr.statusText);
+                            }
+                        };
+                        
+                        xhr.onerror = function() {
+                            console.error('删除选中行程网络错误');
+                            alert('删除失败: 网络错误');
+                        };
+                        
+                        xhr.send();
+                    }
+                });
+            } else {
+                console.error('找不到删除选中行程按钮');
+            }
+            
+            // 清空行程
+            const clearItinerariesBtn = document.getElementById('clear-itineraries-btn');
+            if (clearItinerariesBtn) {
+                clearItinerariesBtn.addEventListener('click', function() {
+                    console.log('点击清空行程按钮');
+                    if (confirm('确定要清空所有行程吗？')) {
+                        // 直接使用8080端口
+                        const xhr = new XMLHttpRequest();
+                        xhr.open('POST', 'http://localhost:8080/api/configs/clear', true);
+                        
+                        xhr.onload = function() {
+                            console.log('清空行程响应状态:', xhr.status, xhr.statusText);
+                            if (xhr.status >= 200 && xhr.status < 300) {
+                                try {
+                                    const data = JSON.parse(xhr.responseText);
+                                    console.log('清空行程响应数据:', data);
+                                    alert(data.message || '清空成功');
+                                    loadItineraries();
+                                } catch (error) {
+                                    console.error('解析清空行程响应数据失败:', error);
+                                    alert('清空成功，但解析响应失败');
+                                }
+                            } else {
+                                console.error('清空行程失败，状态码:', xhr.status);
+                                alert('清空失败: ' + xhr.statusText);
+                            }
+                        };
+                        
+                        xhr.onerror = function() {
+                            console.error('清空行程网络错误');
+                            alert('清空失败: 网络错误');
+                        };
+                        
+                        xhr.send();
+                    }
+                });
+            } else {
+                console.error('找不到清空行程按钮');
+            }
+            
+            // 手动添加账号
+            const addAccountBtn = document.getElementById('add-account-btn');
+            if (addAccountBtn) {
+                addAccountBtn.addEventListener('click', function() {
+                    console.log('点击手动添加账号按钮');
+                    alert('手动添加账号功能尚未实现');
+                });
+            } else {
+                console.error('找不到手动添加账号按钮');
+            }
+            
+            // 手动添加行程
+            const addItineraryBtn = document.getElementById('add-itinerary-btn');
+            if (addItineraryBtn) {
+                addItineraryBtn.addEventListener('click', function() {
+                    console.log('点击手动添加行程按钮');
+                    alert('手动添加行程功能尚未实现');
+                });
+            } else {
+                console.error('找不到手动添加行程按钮');
+            }
+            
+            // 导出日志
+            const exportLogsBtn = document.getElementById('export-logs-btn');
+            if (exportLogsBtn) {
+                exportLogsBtn.addEventListener('click', function() {
+                    console.log('点击导出日志按钮');
+                    const logContainer = document.getElementById('log-container');
+                    const logs = Array.from(logContainer.children)
+                        .map(child => child.textContent)
+                        .join('\n');
+                    
+                    const blob = new Blob([logs], { type: 'text/plain' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `logs_${new Date().getTime()}.txt`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                });
+            } else {
+                console.error('找不到导出日志按钮');
+            }
+            
+            // 清空日志
+            const clearLogsBtn = document.getElementById('clear-logs-btn');
+            if (clearLogsBtn) {
+                clearLogsBtn.addEventListener('click', function() {
+                    console.log('点击清空日志按钮');
+                    if (confirm('确定要清空日志吗？')) {
+                        document.getElementById('log-container').innerHTML = '';
+                    }
+                });
+            } else {
+                console.error('找不到清空日志按钮');
+            }
+            
+            // 导出结果
+            const exportResultsBtn = document.getElementById('export-results-btn');
+            if (exportResultsBtn) {
+                exportResultsBtn.addEventListener('click', function() {
+                    console.log('点击导出结果按钮');
+                    alert('导出结果功能尚未实现');
+                });
+            } else {
+                console.error('找不到导出结果按钮');
+            }
+            
+            // 定期加载结果
+            loadResults();
+            setInterval(loadResults, 2000);
+            
+            console.log('事件监听器绑定完成');
+        }
+        
+        // 加载账号列表
+        function loadAccounts() {
+            // 直接使用localhost:8080端口，确保URL正确
+            const url = 'http://localhost:8080/api/accounts';
+            console.log('加载账号URL:', url);
+            
+            // 使用XMLHttpRequest代替fetch，确保兼容性
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', url, true);
+            
+            xhr.onload = function() {
+                console.log('加载账号响应状态:', xhr.status, xhr.statusText);
+                if (xhr.status >= 200 && xhr.status < 300) {
+                    try {
+                        const data = JSON.parse(xhr.responseText);
+                        console.log('加载账号响应数据:', data);
+                        accounts = data.accounts || [];
+                        renderAccountsTable();
+                    } catch (error) {
+                        console.error('解析账号数据失败:', error);
+                        alert('加载账号失败: 解析数据失败');
+                    }
+                } else {
+                    console.error('加载账号失败，状态码:', xhr.status);
+                    alert('加载账号失败: ' + xhr.statusText);
+                }
+            };
+            
+            xhr.onerror = function() {
+                console.error('加载账号网络错误');
+                alert('加载账号失败: 网络错误');
+            };
+            
+            xhr.send();
+        }
+        
+        // 渲染账号表格
+        function renderAccountsTable() {
+            const tbody = document.getElementById('accounts-table-body');
+            tbody.innerHTML = '';
+            
+            accounts.forEach((account, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><input type="checkbox" class="account-checkbox form-check-input" data-index="${index}"></td>
+                    <td>${account.configId || ''}</td>
+                    <td>${account.username || ''}</td>
+                    <td>${account.password || ''}</td>
+                    <td>
+                        <button class="btn btn-secondary btn-sm view-account-btn" data-index="${index}">查看</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            // 绑定查看账号详情按钮事件
+            document.querySelectorAll('.view-account-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    showAccountDetail(accounts[index]);
+                });
+            });
+            
+            // 绑定全选/取消全选事件
+            document.getElementById('select-all-accounts').addEventListener('change', function() {
+                const isChecked = this.checked;
+                document.querySelectorAll('.account-checkbox').forEach(checkbox => {
+                    checkbox.checked = isChecked;
+                });
+            });
+        }
+        
+        // 显示账号详情
+        function showAccountDetail(account) {
+            const contentDiv = document.getElementById('account-detail-content');
+            contentDiv.innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="detail-item">
+                            <div class="detail-label">姓名</div>
+                            <div class="detail-value">${account.name || 'N/A'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">证件号</div>
+                            <div class="detail-value">${account.id_card || 'N/A'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">手机号</div>
+                            <div class="detail-value">${account.phone || 'N/A'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">邮箱</div>
+                            <div class="detail-value">${account.email || 'N/A'}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="detail-item">
+                            <div class="detail-label">会员号</div>
+                            <div class="detail-value">${account.member_id || 'N/A'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">密码</div>
+                            <div class="detail-value">${account.password || 'N/A'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">备注</div>
+                            <div class="detail-value">${account.remark || 'N/A'}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const modal = new bootstrap.Modal(document.getElementById('account-detail-modal'));
+            modal.show();
+        }
+        
+        // 加载行程列表
+        function loadItineraries() {
+            // 直接使用8080端口
+            fetch(`http://localhost:8080/api/configs`)
+                .then(response => response.json())
+                .then(data => {
+                    itineraries = data.configs || [];
+                    renderItinerariesTable();
+                })
+                .catch(error => {
+                    console.error('加载行程失败:', error);
+                    alert('加载行程失败: ' + error.message);
+                });
+        }
+        
+        // 渲染行程表格
+        function renderItinerariesTable() {
+            const tbody = document.getElementById('itineraries-table-body');
+            tbody.innerHTML = '';
+            
+            itineraries.forEach((itinerary, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><input type="checkbox" class="itinerary-checkbox form-check-input" data-index="${index}"></td>
+                    <td>${itinerary.configId || ''}</td>
+                    <td>${itinerary.team_name || ''}</td>
+                    <td>${itinerary.dep_city_1 || ''}</td>
+                    <td>${itinerary.arr_city_1 || ''}</td>
+                    <td>${itinerary.dep_date_1 || ''}</td>
+                    <td>${itinerary.flight_no_1 || ''}</td>
+                    <td>
+                        <button class="btn btn-secondary btn-sm view-itinerary-btn" data-index="${index}">查看</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            // 绑定查看行程详情按钮事件
+            document.querySelectorAll('.view-itinerary-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    showItineraryDetail(itineraries[index]);
+                });
+            });
+            
+            // 绑定全选/取消全选事件
+            document.getElementById('select-all-itineraries').addEventListener('change', function() {
+                const isChecked = this.checked;
+                document.querySelectorAll('.itinerary-checkbox').forEach(checkbox => {
+                    checkbox.checked = isChecked;
+                });
+            });
+        }
+        
+        // 显示行程详情
+        function showItineraryDetail(itinerary) {
+            const contentDiv = document.getElementById('itinerary-detail-content');
+            contentDiv.innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="detail-item">
+                            <div class="detail-label">配置ID</div>
+                            <div class="detail-value">${itinerary.configId || 'N/A'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">团队名称</div>
+                            <div class="detail-value">${itinerary.team_name || 'N/A'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">乘客数量</div>
+                            <div class="detail-value">${itinerary.passenger_count || 'N/A'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">联系人</div>
+                            <div class="detail-value">${itinerary.contact_person || 'N/A'}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">联系电话</div>
+                            <div class="detail-value">${itinerary.contact_phone || 'N/A'}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="detail-item">
+                            <div class="detail-label">去程信息</div>
+                            <div class="detail-value">${itinerary.dep_city_1 || ''} → ${itinerary.arr_city_1 || ''} (${itinerary.dep_date_1 || ''}) ${itinerary.flight_no_1 || ''}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">回程信息</div>
+                            <div class="detail-value">${itinerary.dep_city_2 || ''} → ${itinerary.arr_city_2 || ''} (${itinerary.dep_date_2 || ''}) ${itinerary.flight_no_2 || ''}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const modal = new bootstrap.Modal(document.getElementById('itinerary-detail-modal'));
+            modal.show();
+        }
+        
+        // 加载结果列表
+        function loadResults() {
+            // 直接使用8080端口
+            fetch(`http://localhost:8080/api/results`)
+                .then(response => response.json())
+                .then(data => {
+                    const results = data.results || [];
+                    renderResults(results);
+                })
+                .catch(error => {
+                    console.error('加载结果失败:', error);
+                });
+        }
+        
+        // 渲染结果列表
+        function renderResults(results) {
+            const container = document.getElementById('results-container');
+            container.innerHTML = '';
+            
+            if (results.length === 0) {
+                container.innerHTML = '<div class="text-center py-5 text-muted">暂无结果</div>';
+                return;
+            }
+            
+            results.forEach((result, index) => {
+                const resultDiv = document.createElement('div');
+                resultDiv.className = 'result-item';
+                resultDiv.innerHTML = `
+                    <h5 class="mb-3">结果 ${index + 1}</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="detail-item">
+                                <div class="detail-label">账号</div>
+                                <div class="detail-value">${result.username || 'N/A'}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">提交时间</div>
+                                <div class="detail-value">${result.submit_time || 'N/A'}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">状态</div>
+                                <div class="detail-value">${result.success ? '成功' : '失败'}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="detail-item">
+                                <div class="detail-label">消息</div>
+                                <div class="detail-value">${result.message || 'N/A'}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">配置ID</div>
+                                <div class="detail-value">${result.config?.configId || 'N/A'}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(resultDiv);
+            });
+            
+            // 添加仪表盘
+            addDashboard(results);
+        }
+        
+        // 添加仪表盘
+        function addDashboard(results) {
+            const container = document.getElementById('results-container');
+            
+            // 计算成功和失败的数量
+            const successCount = results.filter(result => result.success).length;
+            const failureCount = results.filter(result => !result.success).length;
+            
+            // 创建仪表盘HTML结构
+            const dashboardDiv = document.createElement('div');
+            dashboardDiv.className = 'result-item mt-5';
+            dashboardDiv.innerHTML = `
+                <h5 class="mb-4">结果统计</h5>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h6 class="card-title text-muted">总账号数</h6>
+                                <h4 class="card-text">${results.length}</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center bg-success text-white">
+                            <div class="card-body">
+                                <h6 class="card-title">成功账号数</h6>
+                                <h4 class="card-text">${successCount}</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center bg-danger text-white">
+                            <div class="card-body">
+                                <h6 class="card-title">失败账号数</h6>
+                                <h4 class="card-text">${failureCount}</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-4">
+                    <div class="col-md-6 offset-md-3">
+                        <canvas id="result-chart" width="400" height="400"></canvas>
+                    </div>
+                </div>
+            `;
+            container.appendChild(dashboardDiv);
+            
+            // 绘制饼状图
+            drawResultChart(successCount, failureCount);
+        }
+        
+        // 绘制结果饼状图
+        function drawResultChart(successCount, failureCount) {
+            const ctx = document.getElementById('result-chart').getContext('2d');
+            
+            // 销毁已存在的图表实例
+            if (window.resultChart) {
+                window.resultChart.destroy();
+            }
+            
+            // 创建新的图表实例
+            window.resultChart = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ['成功', '失败'],
+                    datasets: [{
+                        data: [successCount, failureCount],
+                        backgroundColor: [
+                            'rgba(25, 135, 84, 0.8)',
+                            'rgba(220, 53, 69, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgba(25, 135, 84, 1)',
+                            'rgba(220, 53, 69, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: '成功失败比例'
+                        }
+                    }
+                }
+            });
+        }
+        
+
+    </script>
+</body>
+</html>

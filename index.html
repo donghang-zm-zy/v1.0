@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>东航自动化系统</title>
+    <!-- 引入Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .nav-tabs .nav-link {
+            color: #667eea;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .nav-tabs .nav-link:hover {
+            color: #764ba2;
+            transform: translateY(-2px);
+        }
+        .nav-tabs .nav-link.active {
+            color: #764ba2;
+            font-weight: 600;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px 8px 0 0;
+            transform: translateY(-2px);
+        }
+        .tab-content {
+            border: 1px solid #dee2e6;
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            padding: 20px;
+            background: #f8f9fa;
+            animation: slideIn 0.3s ease-in-out;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .log-container {
+            background: #2d3748;
+            color: #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .log-entry {
+            margin-bottom: 5px;
+            padding: 5px 10px;
+            border-radius: 4px;
+            animation: logSlideIn 0.3s ease-in-out;
+        }
+        @keyframes logSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .log-entry:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .log-info {
+            color: #4299e1;
+        }
+        .log-success {
+            color: #48bb78;
+        }
+        .log-error {
+            color: #f56565;
+        }
+        .log-warning {
+            color: #ed8936;
+        }
+        .result-item {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .result-item:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+        .time-display {
+            font-size: 18px;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+        .form-label {
+            font-weight: 500;
+            color: #4a5568;
+        }
+        .modal-content {
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            animation: modalSlideIn 0.3s ease-in-out;
+        }
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px 12px 0 0;
+        }
+        .modal-title {
+            font-weight: 600;
+        }
+        .modal-body {
+            padding: 25px;
+        }
+        .detail-item {
+            margin-bottom: 15px;
+        }
+        .detail-label {
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 5px;
+        }
+        .detail-value {
+            color: #2d3748;
+            word-break: break-word;
+        }
+        /* 滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <h1 class="text-center mb-4" style="color: #667eea;">东航自动化系统</h1>
+        
+        <!-- 北京时间显示 -->
+        <div class="time-display text-center">
+            <span id="beijing-time"></span>
+        </div>
+        
+        <!-- 运行控制 -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="target-time1" class="form-label">账号开始登录时间</label>
+                        <input type="time" id="target-time1" class="form-control" step="1">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="target-time2" class="form-label">表单开始填写时间</label>
+                        <input type="time" id="target-time2" class="form-control" step="1">
+                    </div>
+                    <div class="col-md-4 d-flex align-items-end">
+                        <button id="run-btn" class="btn btn-success me-2" disabled>运行</button>
+                        <button id="stop-btn" class="btn btn-danger" disabled>停止</button>
+                        <button id="test-connection-btn" class="btn btn-info ms-2" disabled>测试连接</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 标签页 -->
+        <ul class="nav nav-tabs" id="main-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="accounts-tab" data-bs-toggle="tab" data-bs-target="#accounts" type="button" role="tab" aria-controls="accounts" aria-selected="true">账号管理</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="itineraries-tab" data-bs-toggle="tab" data-bs-target="#itineraries" type="button" role="tab" aria-controls="itineraries" aria-selected="false">行程管理</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="logs-tab" data-bs-toggle="tab" data-bs-target="#logs" type="button" role="tab" aria-controls="logs" aria-selected="false">日志</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="results-tab" data-bs-toggle="tab" data-bs-target="#results" type="button" role="tab" aria-controls="results" aria-selected="false">结果</button>
+            </li>
+        </ul>
+        
+        <div class="tab-content" id="main-tabs-content">
+            <!-- 账号管理 -->
+            <div class="tab-pane fade show active" id="accounts" role="tabpanel" aria-labelledby="accounts-tab">
+                <div class="card mt-3">
+                    <div class="card-header">
+                        账号管理
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-3">
+                                <input type="file" id="accounts-file" class="form-control" disabled>
+                            </div>
+                            <div class="col-md-3">
+                                <button id="upload-accounts-btn" class="btn btn-primary" disabled>上传账号</button>
+                            </div>
+                            <div class="col-md-3">
+                                <button id="add-account-btn" class="btn btn-primary" disabled>手动添加</button>
+                            </div>
+                            <div class="col-md-3">
+                                <button id="delete-selected-accounts-btn" class="btn btn-danger me-2" disabled>删除选中</button>
+                                <button id="clear-accounts-btn" class="btn btn-danger" disabled>清空账号</button>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th><input type="checkbox" id="select-all-accounts" class="form-check-input" disabled></th>
+                                        <th>配置ID</th>
+                                        <th>账号</th>
+                                        <th>密码</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="accounts-table-body">
+                                    <!-- 账号列表将通过JavaScript动态生成 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 行程管理 -->
+            <div class="tab-pane fade" id="itineraries" role="tabpanel" aria-labelledby="itineraries-tab">
+                <div class="card mt-3">
+                    <div class="card-header">
+                        行程管理
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-3">
+                                <input type="file" id="itineraries-file" class="form-control" disabled>
+                            </div>
+                            <div class="col-md-3">
+                                <button id="upload-itineraries-btn" class="btn btn-primary" disabled>上传行程</button>
+                            </div>
+                            <div class="col-md-3">
+                                <button id="add-itinerary-btn" class="btn btn-primary" disabled>手动添加</button>
+                            </div>
+                            <div class="col-md-3">
+                                <button id="delete-selected-itineraries-btn" class="btn btn-danger me-2" disabled>删除选中</button>
+                                <button id="clear-itineraries-btn" class="btn btn-danger" disabled>清空行程</button>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th><input type="checkbox" id="select-all-itineraries" class="form-check-input" disabled></th>
+                                        <th>配置ID</th>
+                                        <th>团队名称</th>
+                                        <th>出发地</th>
+                                        <th>目的地</th>
+                                        <th>出发日期</th>
+                                        <th>航班号</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="itineraries-table-body">
+                                    <!-- 行程列表将通过JavaScript动态生成 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 日志 -->
+            <div class="tab-pane fade" id="logs" role="tabpanel" aria-labelledby="logs-tab">
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                日志
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <button id="export-logs-btn" class="btn btn-secondary me-2" disabled>导出日志</button>
+                                <button id="clear-logs-btn" class="btn btn-danger" disabled>清空日志</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="log-container" id="log-container">
+                            <!-- 日志将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 结果 -->
+            <div class="tab-pane fade" id="results" role="tabpanel" aria-labelledby="results-tab">
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                结果
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <button id="export-results-btn" class="btn btn-secondary" disabled>导出结果</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="results-container">
+                            <!-- 结果将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 账号详情模态框 -->
+    <div class="modal fade" id="account-detail-modal" tabindex="-1" aria-labelledby="account-detail-modal-label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="account-detail-modal-label">账号详情</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="account-detail-content">
+                        <!-- 账号详情将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 行程详情模态框 -->
+    <div class="modal fade" id="itinerary-detail-modal" tabindex="-1" aria-labelledby="itinerary-detail-modal-label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="itinerary-detail-modal-label">行程详情</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="itinerary-detail-content">
+                        <!-- 行程详情将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 引入Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 引入Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // 全局变量
+        let accounts = [];
+        let itineraries = [];
+        
+        // 初始化函数
+        function init() {
+            // 初始化北京时间显示
+            updateBeijingTime();
+            setInterval(updateBeijingTime, 1000);
+            
+            // 绑定事件监听器
+            bindEventListeners();
+            
+            // 每次打开页面时清空账号、信息、日志、结果
+            clearAllData();
+            
+            // 添加模拟数据
+            addMockData();
+        }
+        
+        // 页面加载完成后初始化
+        window.addEventListener('DOMContentLoaded', init);
+        
+        // 清空所有数据
+        function clearAllData() {
+            // 清空前端显示
+            document.getElementById('log-container').innerHTML = '';
+            document.getElementById('results-container').innerHTML = '<div class="text-center py-5 text-muted">暂无结果</div>';
+            document.getElementById('accounts-table-body').innerHTML = '';
+            document.getElementById('itineraries-table-body').innerHTML = '';
+        }
+        
+        // 更新北京时间
+        function updateBeijingTime() {
+            const now = new Date();
+            const timeString = now.toLocaleString('zh-CN', {
+                timeZone: 'Asia/Shanghai',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            });
+            document.getElementById('beijing-time').textContent = `北京时间：${timeString}`;
+        }
+        
+        // 添加日志条目
+        function addLogEntry(log) {
+            const logContainer = document.getElementById('log-container');
+            const logDiv = document.createElement('div');
+            logDiv.className = 'log-entry';
+            
+            // 根据日志内容添加不同的样式
+            if (log.includes('ERROR') || log.includes('错误')) {
+                logDiv.className += ' log-error';
+            } else if (log.includes('WARNING') || log.includes('警告')) {
+                logDiv.className += ' log-warning';
+            } else if (log.includes('SUCCESS') || log.includes('成功')) {
+                logDiv.className += ' log-success';
+            } else if (log.includes('INFO') || log.includes('信息')) {
+                logDiv.className += ' log-info';
+            }
+            
+            logDiv.textContent = log;
+            logContainer.appendChild(logDiv);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+        
+        // 绑定事件监听器
+        function bindEventListeners() {
+            console.log('开始绑定事件监听器...');
+            
+            // 运行按钮
+            const runBtn = document.getElementById('run-btn');
+            if (runBtn) {
+                runBtn.addEventListener('click', function() {
+                    console.log('点击运行按钮');
+                    addLogEntry('INFO: 运行按钮已点击，当前为静态演示模式，无法实际运行');
+                });
+            }
+            
+            // 停止按钮
+            const stopBtn = document.getElementById('stop-btn');
+            if (stopBtn) {
+                stopBtn.addEventListener('click', function() {
+                    console.log('点击停止按钮');
+                    addLogEntry('INFO: 停止按钮已点击，当前为静态演示模式，无法实际停止');
+                });
+            }
+            
+            // 测试连接按钮
+            const testConnectionBtn = document.getElementById('test-connection-btn');
+            if (testConnectionBtn) {
+                testConnectionBtn.addEventListener('click', function() {
+                    console.log('点击测试连接按钮');
+                    addLogEntry('INFO: 测试连接按钮已点击，当前为静态演示模式，无法实际测试连接');
+                });
+            }
+            
+            // 上传账号
+            const uploadAccountsBtn = document.getElementById('upload-accounts-btn');
+            if (uploadAccountsBtn) {
+                uploadAccountsBtn.addEventListener('click', function() {
+                    console.log('点击上传账号按钮');
+                    addLogEntry('INFO: 上传账号按钮已点击，当前为静态演示模式，无法实际上传');
+                });
+            }
+            
+            // 上传行程
+            const uploadItinerariesBtn = document.getElementById('upload-itineraries-btn');
+            if (uploadItinerariesBtn) {
+                uploadItinerariesBtn.addEventListener('click', function() {
+                    console.log('点击上传行程按钮');
+                    addLogEntry('INFO: 上传行程按钮已点击，当前为静态演示模式，无法实际上传');
+                });
+            }
+            
+            // 其他按钮事件监听器...
+        }
+        
+        // 添加模拟数据
+        function addMockData() {
+            // 添加模拟账号
+            accounts = [
+                { configId: 'config001', username: 'user001', password: 'password001' },
+                { configId: 'config002', username: 'user002', password: 'password002' },
+                { configId: 'config003', username: 'user003', password: 'password003' }
+            ];
+            renderAccountsTable();
+            
+            // 添加模拟行程
+            itineraries = [
+                { 
+                    configId: 'config001', 
+                    team_name: '团队1', 
+                    dep_city_1: '北京', 
+                    arr_city_1: '上海', 
+                    dep_date_1: '2024-01-01', 
+                    flight_no_1: 'MU5101' 
+                },
+                { 
+                    configId: 'config002', 
+                    team_name: '团队2', 
+                    dep_city_1: '上海', 
+                    arr_city_1: '广州', 
+                    dep_date_1: '2024-01-02', 
+                    flight_no_1: 'MU5301' 
+                }
+            ];
+            renderItinerariesTable();
+            
+            // 添加模拟日志
+            addLogEntry('INFO: 系统已启动，当前为静态演示模式');
+            addLogEntry('INFO: 模拟数据已加载完成');
+            addLogEntry('INFO: 欢迎使用东航自动化系统');
+        }
+        
+        // 渲染账号表格
+        function renderAccountsTable() {
+            const tbody = document.getElementById('accounts-table-body');
+            tbody.innerHTML = '';
+            
+            accounts.forEach((account, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><input type="checkbox" class="account-checkbox form-check-input" data-index="${index}" disabled></td>
+                    <td>${account.configId || ''}</td>
+                    <td>${account.username || ''}</td>
+                    <td>${account.password || ''}</td>
+                    <td>
+                        <button class="btn btn-secondary btn-sm view-account-btn" data-index="${index}" disabled>查看</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        // 渲染行程表格
+        function renderItinerariesTable() {
+            const tbody = document.getElementById('itineraries-table-body');
+            tbody.innerHTML = '';
+            
+            itineraries.forEach((itinerary, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><input type="checkbox" class="itinerary-checkbox form-check-input" data-index="${index}" disabled></td>
+                    <td>${itinerary.configId || ''}</td>
+                    <td>${itinerary.team_name || ''}</td>
+                    <td>${itinerary.dep_city_1 || ''}</td>
+                    <td>${itinerary.arr_city_1 || ''}</td>
+                    <td>${itinerary.dep_date_1 || ''}</td>
+                    <td>${itinerary.flight_no_1 || ''}</td>
+                    <td>
+                        <button class="btn btn-secondary btn-sm view-itinerary-btn" data-index="${index}" disabled>查看</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+    </script>
+</body>
+</html>

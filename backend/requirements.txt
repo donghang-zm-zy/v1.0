@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+selenium
+pillow
+opencv-python
+numpy
+pandas
+openpyxl
+python-multipart
+websockets
+python-dotenv

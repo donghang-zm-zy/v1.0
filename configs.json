@@ -1,0 +1,17 @@
+[
+    {
+        "configId": "config001",
+        "passenger_count": 25,
+        "dep_city_1": "PVG",
+        "arr_city_1": "KMG",
+        "dep_date_1": "2026-03-08",
+        "flight_no_1": "MU5822",
+        "dep_city_2": "KMG",
+        "arr_city_2": "PVG",
+        "dep_date_2": "2026-03-15",
+        "flight_no_2": "MU5817",
+        "team_name": "团队",
+        "contact_person": "陈5",
+        "contact_phone": 18087746868
+     }
+  ]
